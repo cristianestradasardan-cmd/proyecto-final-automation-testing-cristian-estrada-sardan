@@ -1,0 +1,8 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+venv/
+reports/screenshots/
+reports/reporte.html
+reports/test_execution.log

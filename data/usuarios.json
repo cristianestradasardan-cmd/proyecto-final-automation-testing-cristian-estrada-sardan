@@ -1,0 +1,12 @@
+[
+  {
+    "usuario": "standard_user",
+    "password": "secret_sauce",
+    "resultado": "exitoso"
+  },
+  {
+    "usuario": "standard_user",
+    "password": "clave_incorrecta",
+    "resultado": "error"
+  }
+]
