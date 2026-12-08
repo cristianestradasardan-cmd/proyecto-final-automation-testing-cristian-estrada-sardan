@@ -64,3 +64,11 @@ El reporte HTML se genera en:
     reports/reporte.html
 
 Las capturas de pantalla se generan automáticamente cuando falla una prueba de interfaz.
+
+## Registro de pruebas
+
+Las pruebas generan un reporte HTML con el resultado de cada ejecución.
+
+- PASSED: la prueba se ejecutó correctamente.
+- FAILED: la prueba presentó un error.
+- Las capturas de pantalla se adjuntan al reporte cuando falla una prueba de interfaz.
