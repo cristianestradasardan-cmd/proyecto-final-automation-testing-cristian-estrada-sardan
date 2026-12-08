@@ -52,3 +52,15 @@ def test_eliminar_publicacion():
     assert respuesta.json() == {}
 
     logger.info("DELETE: publicación eliminada correctamente")
+
+    ##
+    
+def test_endpoint_inexistente():
+    respuesta = requests.get(
+        "https://jsonplaceholder.typicode.com/endpoint-inexistente",
+        timeout=10
+    )
+
+    assert respuesta.status_code == 404
+
+    logger.info("GET: endpoint inexistente devuelve error 404")

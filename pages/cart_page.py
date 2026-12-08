@@ -1,4 +1,6 @@
 from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
 
 
 class CartPage:
@@ -26,3 +28,10 @@ class CartPage:
             By.ID, "checkout"
         ).click()
 
+    def esperar_carrito(self):
+        espera = WebDriverWait(self.navegador, 10)
+        espera.until(
+            EC.visibility_of_element_located(
+                (By.CLASS_NAME, "cart_list")
+            )
+        )

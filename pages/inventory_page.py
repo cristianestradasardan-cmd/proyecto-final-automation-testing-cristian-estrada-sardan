@@ -1,3 +1,4 @@
+
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
@@ -27,11 +28,32 @@ class InventoryPage:
         ).text
 
     def agregar_primer_producto(self):
-        self.navegador.find_element(
-            By.CSS_SELECTOR, ".inventory_item button"
-        ).click()
+        localizador = (By.CSS_SELECTOR, ".inventory_item button")
+
+        boton = self.espera.until(
+            EC.element_to_be_clickable(localizador)
+        )
+
+        boton.click()
+
+        self.espera.until(
+            EC.text_to_be_present_in_element(localizador, "Remove")
+        )
 
     def abrir_carrito(self):
-        self.navegador.find_element(
-            By.CLASS_NAME, "shopping_cart_link"
-        ).click()
+        enlace = self.espera.until(
+            EC.element_to_be_clickable(
+                (By.CLASS_NAME, "shopping_cart_link")
+            )
+        )
+        enlace.click()
+
+    def obtener_contador_carrito(self):
+        elementos = self.navegador.find_elements(
+            By.CLASS_NAME, "shopping_cart_badge"
+        )
+
+        if elementos:
+            return elementos[0].text
+
+        return "0"
